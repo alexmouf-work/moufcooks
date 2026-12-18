@@ -339,16 +339,29 @@ const PLURAL = { cheek: "cheeks", onion: "onions", carrot: "carrots", stick: "st
   nutmeg: "nutmegs", lemon: "lemons", lime: "limes", pepper: "peppers", teaspoon: "teaspoons", tablespoon: "tablespoons", potato: "potatoes",
   tomato: "tomatoes", leek: "leeks", courgette: "courgettes", chilli: "chillies", bone: "bones", rasher: "rashers", slice: "slices" };
 const SINGULAR = Object.fromEntries(Object.entries(PLURAL).map(([one, many]) => [many, one]));
-function agree(phrase, n) {
-  const w = phrase.split(/(\s+)/);
-  for (let i = w.length - 1; i >= 0; i--) {
+// Things you can't use half of: their counts are rounded to whole numbers, never below one.
+const WHOLE = new Set(["peppercorn", "egg", "clove", "berry", "sprig", "leaf", "wing", "thigh", "breast", "rasher", "portion", "bone"]);
+// A measure word counts, not what it holds: "2 bunches spring onions", "1 bulb garlic".
+const MEASURE = new Set(["bunch", "bulb", "piece", "tin", "bottle", "sprig", "slice", "rasher", "portion"]);
+function head(w) {
+  let last = -1;
+  for (let i = 0; i < w.length; i++) {
     const lo = w[i].toLowerCase(), one = PLURAL[lo] ? lo : SINGULAR[lo];
     if (!one) continue;
-    const word = n > 1 ? PLURAL[one] : one;
-    w[i] = w[i][0] !== w[i][0].toLowerCase() ? word[0].toUpperCase() + word.slice(1) : word;
-    return w.join("");
+    if (MEASURE.has(one)) return [i, one];
+    last = i;
   }
-  return phrase;
+  if (last < 0) return [-1, null];
+  const lo = w[last].toLowerCase();
+  return [last, PLURAL[lo] ? lo : SINGULAR[lo]];
+}
+const noun = (phrase) => head(phrase.split(/(\s+)/))[1];
+function agree(phrase, n) {
+  const w = phrase.split(/(\s+)/), [i, one] = head(w);
+  if (i < 0) return phrase;
+  const word = n > 1 ? PLURAL[one] : one;
+  w[i] = w[i][0] !== w[i][0].toLowerCase() ? word[0].toUpperCase() + word.slice(1) : word;
+  return w.join("");
 }
 const NUMBER = "(\\d+(?:[.,]\\d+)?[¼½¾]?|[¼½¾])";
 const UNITS = "kg|g|ml|litres?|tbsp|tsp";
@@ -359,15 +372,24 @@ function scale(html, f, counts) {
     if (part.startsWith("<")) return part;
     const kept = [];
     const keep = (s) => { kept.push(s); return "\u0001" + (kept.length - 1) + "\u0001"; };
-    part = part.replace(new RegExp(NUMBER + "(\\s×\\s\\d+\\s?(?:" + UNITS + ")\\b)", "g"), (m, a, rest) => keep(q(num(a) * f, "") + rest));
+    const times = {};   // placeholder → "2 × 400 g" scaled, so "tins" after it can agree
+    part = part.replace(new RegExp(NUMBER + "(\\s×\\s\\d+\\s?(?:" + UNITS + ")\\b)", "g"), (m, a, rest) => { const out = keep(q(num(a) * f, "") + rest); times[kept.length - 1] = num(fmt(num(a) * f, "")); return out; });
     part = part.replace(new RegExp(NUMBER + "(?:(–)" + NUMBER + ")?(\\s?)(" + UNITS + ")\\b(?!\\s+each\\b)", "g"), (m, a, dash, b, sp, u) => keep(q(num(a) * f, u) + (dash ? "–" + q(num(b) * f, u) : "") + sp + u));
-    const shown = {};   // placeholder → the count as shown, so the noun after it can agree
-    if (counts) part = part.replace(new RegExp("(^|, | and |[Aa]bout |plus )" + NUMBER + "(?:(–)" + NUMBER + ")?(?= (?!(?:" + UNITS + "|cm|mm)\\b|×)[A-Za-z(])", "g"), (m, pre, a, dash, b) => {
-      const out = pre + keep(q(num(a) * f, "") + (dash ? "–" + q(num(b) * f, "") : ""));
-      shown[kept.length - 1] = num(fmt(num(dash ? b : a) * f, ""));
+    const counted = {};   // placeholder → the scaled count; written out once the noun after it is known
+    if (counts) part = part.replace(new RegExp("(^|, | and |: |[Aa]bout |plus )" + NUMBER + "(?:(–)" + NUMBER + ")?(?= (?!(?:" + UNITS + "|cm|mm)\\b|×)[A-Za-z(])", "g"), (m, pre, a, dash, b) => {
+      const out = pre + keep("");
+      counted[kept.length - 1] = [num(a) * f, dash ? num(b) * f : null];
       return out;
     });
-    if (counts) part = part.replace(/\u0001(\d+)\u0001([^,;()]*?)(?=[,;()]| and | or |$)/g, (m, i, phrase) => i in shown ? "\u0001" + i + "\u0001" + agree(phrase, shown[i]) : m);
+    part = part.replace(/\u0001(\d+)\u0001([^,;()]*?)(?=[,;()]| and | or |$)/g, (m, i, phrase) => {
+      if (i in times) return m.replace(phrase, agree(phrase, times[i]));
+      if (!(i in counted)) return m;
+      let [a, b] = counted[i];
+      if (WHOLE.has(noun(phrase))) { a = Math.max(1, Math.round(a)); if (b != null) b = Math.max(1, Math.round(b)); }
+      if (b != null && fmt(b, "") === fmt(a, "")) b = null;
+      kept[+i] = q(a, "") + (b != null ? "–" + q(b, "") : "");
+      return m.replace(phrase, agree(phrase, num(fmt(b != null ? b : a, ""))));
+    });
     return part.replace(/\u0001(\d+)\u0001/g, (m, i) => kept[+i]);
   }).join("");
 }

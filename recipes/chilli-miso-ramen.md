@@ -26,7 +26,7 @@ together: a stronger broth, skin-on chicken, a proper egg marinade and real rame
 **Supermarket or butcher**
 - 6 boneless chicken thighs, **skin on** (about 800 g). Supermarket boneless thighs are usually skinless, so ask a butcher,
   or buy bone-in skin-on thighs and cut out the bone (see the notes).
-- 6 large eggs (4 for the bowls, 2 spare)
+- 6 large eggs (one per bowl, plus spares in case one cracks)
 - 1.6 litres fresh chicken stock (pots, not cubes; low-salt if there's a choice)
 - 4 baby pak choi
 - 2 bunches spring onions
