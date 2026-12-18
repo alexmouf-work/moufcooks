@@ -347,6 +347,25 @@ function fmt(v, unit) {
   if (unit === "g" || unit === "ml") return String(v < 5 ? Math.round(v * 2) / 2 : v < 50 ? Math.round(v) : v < 1000 ? Math.round(v / 5) * 5 : Math.round(v / 10) * 10);
   return v >= 3 ? String(Math.round(v)) : frac(v, 2);
 }
+// Countable nouns in the shopping lists, so "1 garlic clove" becomes "2 garlic cloves" and back. The last listed word in
+// the phrase after a count is the one that agrees ("6 boneless chicken thighs" changes "thighs", not "chicken").
+const PLURAL = { cheek: "cheeks", onion: "onions", carrot: "carrots", stick: "sticks", clove: "cloves", leaf: "leaves", sprig: "sprigs",
+  peppercorn: "peppercorns", rind: "rinds", wing: "wings", shallot: "shallots", bottle: "bottles", portion: "portions", thigh: "thighs",
+  breast: "breasts", egg: "eggs", bunch: "bunches", bulb: "bulbs", piece: "pieces", chicken: "chickens", tin: "tins", berry: "berries",
+  nutmeg: "nutmegs", lemon: "lemons", lime: "limes", pepper: "peppers", teaspoon: "teaspoons", tablespoon: "tablespoons", potato: "potatoes",
+  tomato: "tomatoes", leek: "leeks", courgette: "courgettes", chilli: "chillies", bone: "bones", rasher: "rashers", slice: "slices" };
+const SINGULAR = Object.fromEntries(Object.entries(PLURAL).map(([one, many]) => [many, one]));
+function agree(phrase, n) {
+  const w = phrase.split(/(\s+)/);
+  for (let i = w.length - 1; i >= 0; i--) {
+    const lo = w[i].toLowerCase(), one = PLURAL[lo] ? lo : SINGULAR[lo];
+    if (!one) continue;
+    const word = n > 1 ? PLURAL[one] : one;
+    w[i] = w[i][0] !== w[i][0].toLowerCase() ? word[0].toUpperCase() + word.slice(1) : word;
+    return w.join("");
+  }
+  return phrase;
+}
 const NUMBER = "(\\d+(?:[.,]\\d+)?[¼½¾]?|[¼½¾])";
 const UNITS = "kg|g|ml|litres?|tbsp|tsp";
 function scale(html, f, counts) {
@@ -357,8 +376,14 @@ function scale(html, f, counts) {
     const kept = [];
     const keep = (s) => { kept.push(s); return "\u0001" + (kept.length - 1) + "\u0001"; };
     part = part.replace(new RegExp(NUMBER + "(\\s×\\s\\d+\\s?(?:" + UNITS + ")\\b)", "g"), (m, a, rest) => keep(q(num(a) * f, "") + rest));
-    part = part.replace(new RegExp(NUMBER + "(?:(–)" + NUMBER + ")?(\\s?)(" + UNITS + ")\\b", "g"), (m, a, dash, b, sp, u) => keep(q(num(a) * f, u) + (dash ? "–" + q(num(b) * f, u) : "") + sp + u));
-    if (counts) part = part.replace(new RegExp("(^|, | and |[Aa]bout |plus )" + NUMBER + "(?:(–)" + NUMBER + ")?(?= (?!(?:" + UNITS + "|cm|mm)\\b|×)[A-Za-z(])", "g"), (m, pre, a, dash, b) => pre + keep(q(num(a) * f, "") + (dash ? "–" + q(num(b) * f, "") : "")));
+    part = part.replace(new RegExp(NUMBER + "(?:(–)" + NUMBER + ")?(\\s?)(" + UNITS + ")\\b(?!\\s+each\\b)", "g"), (m, a, dash, b, sp, u) => keep(q(num(a) * f, u) + (dash ? "–" + q(num(b) * f, u) : "") + sp + u));
+    const shown = {};   // placeholder → the count as shown, so the noun after it can agree
+    if (counts) part = part.replace(new RegExp("(^|, | and |[Aa]bout |plus )" + NUMBER + "(?:(–)" + NUMBER + ")?(?= (?!(?:" + UNITS + "|cm|mm)\\b|×)[A-Za-z(])", "g"), (m, pre, a, dash, b) => {
+      const out = pre + keep(q(num(a) * f, "") + (dash ? "–" + q(num(b) * f, "") : ""));
+      shown[kept.length - 1] = num(fmt(num(dash ? b : a) * f, ""));
+      return out;
+    });
+    if (counts) part = part.replace(/\u0001(\d+)\u0001([^,;()]*?)(?=[,;()]| and | or |$)/g, (m, i, phrase) => i in shown ? "\u0001" + i + "\u0001" + agree(phrase, shown[i]) : m);
     return part.replace(/\u0001(\d+)\u0001/g, (m, i) => kept[+i]);
   }).join("");
 }
