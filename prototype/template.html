@@ -374,7 +374,7 @@ function scale(html, f, counts) {
     const keep = (s) => { kept.push(s); return "\u0001" + (kept.length - 1) + "\u0001"; };
     const times = {};   // placeholder → "2 × 400 g" scaled, so "tins" after it can agree
     part = part.replace(new RegExp(NUMBER + "(\\s×\\s\\d+\\s?(?:" + UNITS + ")\\b)", "g"), (m, a, rest) => { const out = keep(q(num(a) * f, "") + rest); times[kept.length - 1] = num(fmt(num(a) * f, "")); return out; });
-    part = part.replace(new RegExp(NUMBER + "(?:(–)" + NUMBER + ")?(\\s?)(" + UNITS + ")\\b(?!\\s+each\\b)", "g"), (m, a, dash, b, sp, u) => keep(q(num(a) * f, u) + (dash ? "–" + q(num(b) * f, u) : "") + sp + u));
+    part = part.replace(new RegExp(NUMBER + "(?:(–)" + NUMBER + ")?(\\s?)(" + UNITS + ")\\b(?!\\s+(?:each|per)\\b)", "g"), (m, a, dash, b, sp, u) => keep(q(num(a) * f, u) + (dash ? "–" + q(num(b) * f, u) : "") + sp + u));
     const counted = {};   // placeholder → the scaled count; written out once the noun after it is known
     if (counts) part = part.replace(new RegExp("(^|, | and |: |[Aa]bout |plus )" + NUMBER + "(?:(–)" + NUMBER + ")?(?= (?!(?:" + UNITS + "|cm|mm)\\b|×)[A-Za-z(])", "g"), (m, pre, a, dash, b) => {
       const out = pre + keep("");
