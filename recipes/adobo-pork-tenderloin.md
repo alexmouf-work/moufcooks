@@ -1,10 +1,10 @@
 # Adobo pork tenderloin
 
-Pork tenderloin in a Spanish adobo marinade of smoked paprika, garlic, oregano and vinegar, roasted on red onions and
-apples, with a glossy cider sauce.
+Pork tenderloin in a Spanish adobo marinade of smoked paprika, garlic, oregano and vinegar, seared and roasted, with
+a glossy cider sauce.
 
 - **Serves:** 4
-- **Standard:** about 1 hour, plus 4 hours in the marinade · **Elevated:** the same, marinated overnight
+- **Standard:** about 45 minutes, plus 4 hours in the marinade · **Elevated:** the same, marinated overnight
 - **Status:** written 29 December 2026, not cooked yet. Add notes at the bottom.
 
 ## Shopping list
@@ -21,10 +21,8 @@ apples, with a glossy cider sauce.
 - 15 g cider vinegar
 - 30 g olive oil
 
-**The onions and apples**
-- 3 red onions (about 400 g)
-- 2 eating apples (about 300 g)
-- 15 g olive oil, plus a little to sear the pork
+**To sear**
+- 15 g olive oil
 
 **The sauce**
 - 200 g dry cider
@@ -54,31 +52,27 @@ gives some of the flavour of a barbecue.
 
 ### Cooking
 
-**2. Roast the onions and apples.** Heat the oven to 200 °C fan (220 °C conventional). Cut the onions into wedges and
-the apples into thick wedges, toss them in the oil with a pinch of salt, and roast for 20 minutes.
-*Why:* they need longer than the pork. They turn soft and sweet, and they catch its juices.
-
-**3. Sear the pork.** Scrape off the marinade and pat the pork dry. Sear it in a little oil over a medium-high heat for
-about 5 minutes, turning, until brown all over. Keep the pan as it is for the sauce.
+**2. Sear the pork.** Heat the oven to 200 °C fan (220 °C conventional). Scrape off the marinade and pat the pork dry.
+Sear it in the oil over a medium-high heat for about 5 minutes, turning, until brown all over. Keep the pan as it is for the sauce.
 *Why:* a dry surface browns; a wet one steams. Garlic, honey and paprika burn quickly, so avoid the highest heat.
 
-**4. Roast the pork to 65 °C.** Put it on top of the onions and apples and roast, uncovered, until the thickest part is
+**3. Roast the pork to 65 °C.** Put it in the roasting tin and roast, uncovered, until the thickest part is
 65 °C. Start checking at 10 minutes; expect 10–15.
 *Why:* tenderloin is very lean, so it goes from juicy to dry within a few degrees. The thermometer decides, not the
 clock.
 
-**5. Make the sauce.** While the pork roasts, boil the cider and stock in the searing pan, scraping up the brown bits,
+**4. Make the sauce.** While the pork roasts, boil the cider and stock in the searing pan, scraping up the brown bits,
 until about 120 g is left. Take the pan off the heat and whisk in the mustard, then the cold butter, a piece at a time.
 *Why:* boiling it down concentrates the flavour, and cold butter whisked in off the heat makes it thick and glossy. It
 needs no cornflour.
 
-**6. Rest the pork.** Rest it for 10 minutes under loose foil, with the thermometer still in. It must stay at 65 °C or
+**5. Rest the pork.** Rest it for 10 minutes under loose foil, with the thermometer still in. It must stay at 65 °C or
 above. If it drops below, put it back in the oven until it has held 70 °C for 2 minutes.
 *Why:* 65 °C held for 10 minutes makes pork as safe as 70 °C held for 2. Resting also keeps the juices in the meat when
 you slice it.
 
-**7. Slice and serve.** Whisk the resting juices into the sauce. Slice the pork 2 cm thick and serve it on the onions
-and apples, with the sauce over the top.
+**6. Slice and serve.** Whisk the resting juices into the sauce. Slice the pork 2 cm thick and serve it with
+the sauce over the top.
 *Why:* the juices carry the marinade's flavour into the sauce. Thick slices stay warm and juicy.
 
 ## Serving
@@ -89,7 +83,7 @@ and apples, with the sauce over the top.
 ## Leftovers
 
 - Cool them and put them in the fridge, covered, within 1–2 hours. Eat them within two days.
-- Slice the pork thinly and eat it cold in a sandwich, with the onions and apples.
+- Slice the pork thinly and eat it cold in a sandwich.
 
 ## Notes
 
