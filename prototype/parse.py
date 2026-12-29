@@ -13,6 +13,7 @@ EXTRA = {
     "chilli-miso-ramen": ("Japanese", "Creamy chilli miso broth, crisp chicken and soy eggs.", "About 3 hours", "Serves 4", 4, "people"),
     "spatchcock-chicken-kettle": ("American", "A whole chicken roasted over charcoal, with crisp golden skin.", "About 3½ hours", "Serves 4", 4, "people"),
     "pumpkin-spice-syrup": ("American", "A spiced syrup made with real pumpkin, for lattes in minutes.", "About 1 hour", "Makes 350 ml", 10, "lattes"),
+    "adobo-pork-tenderloin": ("Spanish", "Smoky paprika pork on roast onions and apples, with a glossy cider sauce.", "About 1 hour, plus marinating", "Serves 4", 4, "people"),
     "goose-fat-roast-potatoes": ("British", "Floury potatoes, roughed up and roasted in goose fat until craggy and crunchy.", "About 1½ hours", "Serves 4–6", 4, "people"),
     "miso-soy-chicken-marinade": ("Japanese", "Miso, soy, garlic and ginger, for juicy, glazed chicken thighs.", "10 minutes, plus marinating", "Serves 2–3", 2, "people"),
 }

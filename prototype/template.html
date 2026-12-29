@@ -337,7 +337,8 @@ const PLURAL = { cheek: "cheeks", onion: "onions", carrot: "carrots", stick: "st
   peppercorn: "peppercorns", rind: "rinds", wing: "wings", shallot: "shallots", bottle: "bottles", portion: "portions", thigh: "thighs",
   breast: "breasts", egg: "eggs", bunch: "bunches", bulb: "bulbs", piece: "pieces", chicken: "chickens", tin: "tins", berry: "berries",
   nutmeg: "nutmegs", lemon: "lemons", lime: "limes", pepper: "peppers", teaspoon: "teaspoons", tablespoon: "tablespoons", potato: "potatoes",
-  tomato: "tomatoes", leek: "leeks", courgette: "courgettes", chilli: "chillies", bone: "bones", rasher: "rashers", slice: "slices" };
+  tomato: "tomatoes", leek: "leeks", courgette: "courgettes", chilli: "chillies", bone: "bones", rasher: "rashers", slice: "slices", apple: "apples",
+  tenderloin: "tenderloins" };
 const SINGULAR = Object.fromEntries(Object.entries(PLURAL).map(([one, many]) => [many, one]));
 // Things you can't use half of: their counts are rounded to whole numbers, never below one.
 const WHOLE = new Set(["peppercorn", "egg", "clove", "berry", "sprig", "leaf", "wing", "thigh", "breast", "rasher", "portion", "bone"]);
